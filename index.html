@@ -11,7 +11,6 @@
       }
       .highlight {
         background-color: #f87171 !important;
-        transform: scale(1.1);
       }
       .glass {
         backdrop-filter: blur(12px);
@@ -80,26 +79,28 @@
         container.innerHTML = "";
         const maxVal = Math.max(...arr);
         arr.forEach((val, i) => {
-          const bar = document.createElement("div");
-          bar.className =
+            const bar = document.createElement("div");
+            bar.className =
             "bar flex flex-col items-center justify-end bg-blue-400 rounded-lg shadow-md transition-all duration-500";
-          if (highlightIndexes.includes(i)) bar.classList.add("highlight");
-          bar.style.height = ${(val / maxVal) * 280}px;
-          bar.style.width = ${90 / arr.length}%;
+            if (highlightIndexes.includes(i)) bar.classList.add("highlight");
 
-          const valueLabel = document.createElement("span");
-          valueLabel.className = "text-xs mb-1 font-semibold";
-          valueLabel.innerText = val;
+            bar.style.height = `${(val / maxVal) * 280}px`;
+            bar.style.width = `${90 / arr.length}%`;
 
-          const indexLabel = document.createElement("span");
-          indexLabel.className = "text-[10px] mt-1 text-gray-300";
-          indexLabel.innerText = i;
+            const valueLabel = document.createElement("span");
+            valueLabel.className = "text-xs mb-1 font-semibold";
+            valueLabel.innerText = val;
 
-          bar.appendChild(valueLabel);
-          bar.appendChild(indexLabel);
-          container.appendChild(bar);
+            const indexLabel = document.createElement("span");
+            indexLabel.className = "text-[10px] mt-1 text-gray-300";
+            indexLabel.innerText = i;
+
+            bar.appendChild(valueLabel);
+            bar.appendChild(indexLabel);
+            container.appendChild(bar);
         });
-      }
+        }
+
 
       renderArray(array);
 
